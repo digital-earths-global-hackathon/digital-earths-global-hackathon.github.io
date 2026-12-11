@@ -1,3 +1,3 @@
 This Repo has moved to
 
-https://gitlab.dkrz.de/km-scale/hk25
+https://gitlab.dkrz.de/km-scale/planning
