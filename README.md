@@ -1,6 +1,6 @@
 # Contributing 
 
-This repository is just for editing the page. The finished version is rendered at https://digital-earths-global-hackathon.github.io/planning/ 
+This repository is just for editing the page. The finished version is served at https://hk25.km-scale.org/planning/. The GitHub Pages site at https://digital-earths-global-hackathon.github.io/planning/ only forwards each page to the matching page there: after rendering, `scripts/redirect_stubs.py` (a Quarto post-render hook) replaces every HTML page with a forwarding stub.
 
 ## Quarto
 

@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  post-render: scripts/redirect_stubs.py
 
 
 website:
@@ -8,7 +9,7 @@ website:
   navbar:
     background: "#627797"
     left:
-      - href: http://digital-earths-global-hackathon.github.io/hk25/
+      - href: https://hk25.km-scale.org/
         text: Hacking plan
       - href: hosting/meeting-dates-and-times.md
     right:
