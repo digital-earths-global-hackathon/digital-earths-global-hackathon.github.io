@@ -88,16 +88,17 @@ def test_write_stubs_writes_legacy_pages(tmp_path: Path) -> None:
     )
 
 
-def test_write_stubs_keeps_rendered_page_over_legacy(tmp_path: Path) -> None:
+def test_write_stubs_legacy_path_wins_over_stale_file(tmp_path: Path) -> None:
     out = tmp_path / "docs"
     (out / "planning").mkdir(parents=True)
-    rendered = out / "planning" / "index.html"
-    rendered.write_text("<html>rendered</html>", encoding="utf-8")
+    stale = out / "planning" / "hosting" / "time_line.html"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("<html>stale</html>", encoding="utf-8")
 
     rs.write_stubs(out)
 
-    assert rendered.read_text(encoding="utf-8") == rs.stub_html(
-        rs.target_for("planning/index.html")
+    assert stale.read_text(encoding="utf-8") == rs.stub_html(
+        rs.target_for("hosting/time_line.html")
     )
 
 

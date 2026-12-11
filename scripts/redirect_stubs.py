@@ -86,17 +86,17 @@ def write_stubs(output_dir: Path) -> int:
     if not output_dir.is_dir():
         raise FileNotFoundError(f"output directory not found: {output_dir}")
 
+    # Legacy paths always win: a stale file left in the output dir from an
+    # earlier render must not be forwarded by its own (wrong) path.
     rendered = [
         page
         for page in output_dir.rglob("*.html")
         if not SKIPPED_DIRS.intersection(page.relative_to(output_dir).parts)
+        and page.relative_to(output_dir).as_posix() not in LEGACY_PAGES
     ]
     written = 0
     for legacy_path, below_base in LEGACY_PAGES.items():
-        page = output_dir / legacy_path
-        if page.exists():
-            continue
-        _write_stub(page, target_for(below_base))
+        _write_stub(output_dir / legacy_path, target_for(below_base))
         written += 1
     for page in rendered:
         rel = page.relative_to(output_dir).as_posix()
